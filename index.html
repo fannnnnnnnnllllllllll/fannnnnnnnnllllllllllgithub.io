@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>我的互动网页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+        body {
+            background-color: #e8f4ff;
+            text-align: center;
+            padding: 60px 20px;
+        }
+        .container {
+            background: white;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px #c8e0f5;
+        }
+        h1 {
+            color: #1677ff;
+            margin-bottom: 30px;
+        }
+        p {
+            font-size: 17px;
+            color: #555;
+            margin: 15px 0;
+        }
+        button {
+            padding: 12px 24px;
+            margin: 10px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn1 {
+            background: #1677ff;
+            color: white;
+        }
+        .btn1:hover {
+            background: #0958d9;
+        }
+        .btn2 {
+            background: #52c41a;
+            color: white;
+        }
+        .btn2:hover {
+            background: #389e0d;
+        }
+        .count-box {
+            font-size: 24px;
+            margin: 25px 0;
+            color: #f5222d;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>互动小游戏网页</h1>
+        <p>点击按钮体验不同交互效果</p>
+
+        <!-- 交互1：弹窗提示 -->
+        <button class="btn1" onclick="showMsg()">点我弹出消息</button>
+
+        <!-- 交互2：计数器 -->
+        <div class="count-box">点击次数：<span id="num">0</span></div>
+        <button class="btn2" onclick="addNum()">点击计数+1</button>
+
+        <!-- 交互3：切换文字 -->
+        <p id="text">这里文字会变化</p>
+        <button onclick="changeText()">切换文字</button>
+    </div>
+
+    <script>
+        // 1. 弹窗功能
+        function showMsg() {
+            alert("你成功触发互动啦！");
+        }
+
+        // 2. 计数器功能
+        let count = 0;
+        function addNum() {
+            count = count + 1;
+            document.getElementById("num").innerText = count;
+        }
+
+        // 3. 文字切换
+        let flag = true;
+        function changeText() {
+            if (flag) {
+                document.getElementById("text").innerText = "网页交互完成！";
+            } else {
+                document.getElementById("text").innerText = "这里文字会变化";
+            }
+            flag = !flag;
+        }
+    </script>
+</body>
+</html>
